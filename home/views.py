@@ -5,4 +5,11 @@ def home(request):
 
 
 def register(request):
+    if request.method == "POST":
+        name = request.POST.get("name")
+        email = request.POST.get("email")
+        phone = request.POST.get("phone")
+
+        print(name, email, phone)  
+
     return render(request, 'home/register.html')
